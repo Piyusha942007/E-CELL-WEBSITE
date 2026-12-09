@@ -304,27 +304,20 @@
     max-width: 280px;
   }
 
-  /* ADVISORS - Side by Side on Mobile
-     Updated to support full height images
-  */
+  /* ADVISORS - Centered single card on Mobile */
   .team-grid-advisors {
-    flex-direction: row;
-    flex-wrap: nowrap !important;
-    gap: 10px !important;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
     width: 100%;
-    padding: 0 5px;
+    padding: 0;
     box-sizing: border-box;
-    align-items: flex-start;
-    /* Aligns top so height diff doesn't break layout */
   }
 
   .team-grid-advisors .team-card {
-    width: 50% !important;
-    max-width: none;
-    min-width: 0 !important;
-    flex-shrink: 1 !important;
+    width: 100%;
+    max-width: 240px;
     height: auto !important;
-    /* Ensure card expands */
   }
 
   /* Override any previous fixed heights for advisors on mobile */
