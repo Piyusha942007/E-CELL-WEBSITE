@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { Trophy, ArrowLeft, CheckCircle, Lightbulb, Users, Layers, Calendar, Target, ArrowRight, X } from 'lucide-react';
+import { Trophy, ArrowLeft, CheckCircle, Lightbulb, Users, Layers, Calendar, Target, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import FadeIn from '../components/FadeIn';
+import GalleryLightbox from '../components/GalleryLightbox';
 
 const UdbhavPage = () => {
   const publicUrl = import.meta.env.BASE_URL;
@@ -39,18 +40,12 @@ const UdbhavPage = () => {
 
   const galleryImages = [1, 2, 3, 4, 5, 6];
 
-  // Function to handle opening the image
   const openLightbox = (imageSrc) => {
     setSelectedImage(imageSrc);
-    // Prevent scrolling when modal is open
-    document.body.style.overflow = 'hidden';
   };
 
-  // Function to close the image
   const closeLightbox = () => {
     setSelectedImage(null);
-    // Restore scrolling
-    document.body.style.overflow = 'auto';
   };
 
   return (
@@ -259,32 +254,11 @@ const UdbhavPage = () => {
       </section>
 
       {/* LIGHTBOX MODAL */}
-      {selectedImage && (
-        <div 
-            className="fixed inset-0 z-[100] bg-black/90 backdrop-blur-md flex items-center justify-center p-4 transition-all duration-300"
-            onClick={closeLightbox}
-        >
-            {/* Close Button */}
-            <button 
-                onClick={closeLightbox}
-                className="absolute top-4 right-4 md:top-8 md:right-8 text-white/70 hover:text-white bg-black/50 hover:bg-black/70 rounded-full p-2 transition-all"
-            >
-                <X className="w-8 h-8 md:w-10 md:h-10" />
-            </button>
-
-            {/* Image Container */}
-            <div 
-                className="relative max-w-5xl w-full flex justify-center"
-                onClick={(e) => e.stopPropagation()} // Prevent click from closing when clicking the image itself
-            >
-                <img 
-                    src={selectedImage} 
-                    alt="Full View" 
-                    className="max-h-[85vh] md:max-h-[90vh] w-auto max-w-full rounded-lg shadow-2xl object-contain animate-in fade-in zoom-in duration-300"
-                />
-            </div>
-        </div>
-      )}
+      <GalleryLightbox
+        imageSrc={selectedImage}
+        alt="UDBHAV '25 Gallery View"
+        onClose={closeLightbox}
+      />
 
       <Footer />
     </div>
