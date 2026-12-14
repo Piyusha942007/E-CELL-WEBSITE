@@ -105,7 +105,7 @@ const Inauguration = () => {
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                    />
                    <div className="absolute bottom-0 left-0 right-0 bg-black/60 text-white text-xs p-2 translate-y-full group-hover:translate-y-0 transition-transform">
-                      Inauguration Ceremony
+                      Ribbon-cutting inauguration by Dr. H. U. Tiwari, Dr. Vijay Kotkar &amp; Dr. Vaishali C. Kulloli
                    </div>
                 </div>
 
@@ -114,11 +114,11 @@ const Inauguration = () => {
                   {/* FIX: Use publicUrl */}
                   <img 
                     src={`${publicUrl}inauguration/startup-presentation.png`} 
-                    alt="Students Attending" 
+                    alt="Students presenting startups in Multimedia Lab 502" 
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                   />
                   <div className="absolute bottom-0 left-0 right-0 bg-black/60 text-white text-xs p-2 translate-y-full group-hover:translate-y-0 transition-transform">
-                      5 Students Led Startups Presented
+                      5 student-led startups presented in Multimedia Lab 502
                    </div>
                 </div>
               </div>
@@ -129,12 +129,12 @@ const Inauguration = () => {
     {/* FIX: Use publicUrl */}
     <img
       src={`${publicUrl}inauguration/team.JPG`}
-      alt="Team 2025"
+      alt="PCCOER E-Cell Core Team & Faculty Advisor"
       /* Changed object-contain to object-cover so it fills the aspect ratio box */
       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
     />
     <div className="absolute bottom-0 left-0 right-0 bg-black/60 text-white text-xs p-2 translate-y-full group-hover:translate-y-0 transition-transform">
-      Core Team & Faculty
+      Core student team with Faculty Advisor Dr. Vaishali C. Kulloli
     </div>
   </div>
 

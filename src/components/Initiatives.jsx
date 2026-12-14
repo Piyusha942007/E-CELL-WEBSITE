@@ -1,28 +1,12 @@
 import React from 'react';
-import { ArrowRight, Sparkles, FileText, Calendar, MapPin, ExternalLink } from 'lucide-react';
+import { ArrowRight, Sparkles, FileText, Calendar, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import FadeIn from './FadeIn';
 
 const Initiatives = () => {
   const publicUrl = import.meta.env.BASE_URL;
-  const pdfUrl = `${publicUrl}udbhav26/pdf/BAHU-Report.pdf`;
 
   const legacyEvents = [
-    {
-      title: "UDBHAV '25",
-      date: 'OCT 1, 2025',
-      image: `${publicUrl}udbhav/udbhav-poster.jpg`,
-      alt: "Udbhav 2025 Poster",
-      imageBg: 'bg-gray-900',
-      description: (
-        <>
-          The flagship Entrepreneurship Development event by PCCOER E-Cell.
-          Bringing together <span className="text-white font-semibold">120+ students</span> and{' '}
-          <span className="text-white font-semibold">30 shortlisted teams</span> to develop innovative solutions for real-world problems.
-        </>
-      ),
-      link: '/udbhav',
-    },
     {
       title: "UDBHAV '26",
       date: 'SEPT 29, 2026',
@@ -36,6 +20,21 @@ const Initiatives = () => {
         </>
       ),
       link: '/udbhav-2026',
+    },
+    {
+      title: "UDBHAV '25",
+      date: 'OCT 1, 2025',
+      image: `${publicUrl}udbhav/udbhav-poster.jpg`,
+      alt: "Udbhav 2025 Poster",
+      imageBg: 'bg-gray-900',
+      description: (
+        <>
+          The flagship Entrepreneurship Development event by PCCOER E-Cell that brought together{' '}
+          <span className="text-white font-semibold">120+ students</span> and{' '}
+          <span className="text-white font-semibold">30 shortlisted teams</span> to develop innovative solutions for real-world problems.
+        </>
+      ),
+      link: '/udbhav',
     },
   ];
 
@@ -55,38 +54,40 @@ const Initiatives = () => {
           </div>
         </FadeIn>
 
-        <div className="grid lg:grid-cols-2 gap-8 mb-14">
+        <div className="flex flex-col items-center gap-10 mb-12">
           {legacyEvents.map((event, idx) => (
-            <FadeIn key={event.title} delay={idx * 0.15} className="h-full">
-              <div className="h-full bg-primary rounded-3xl overflow-hidden shadow-2xl relative grid sm:grid-cols-2">
-                {/* Left: Poster / Banner Image */}
-                <div className={`h-72 sm:h-auto ${event.imageBg} relative flex items-center justify-center`}>
+            <FadeIn key={event.title} delay={idx * 0.15} className="w-full flex justify-center">
+              <div className="max-w-5xl w-full bg-primary rounded-3xl overflow-hidden shadow-2xl border border-white/10">
+                {/* Top: Full-Width Banner */}
+                <div className={`w-full ${event.imageBg}`}>
                   <img
                     src={event.image}
                     alt={event.alt}
-                    className="w-full h-full object-contain p-4"
+                    className="w-full h-auto block"
                   />
-                  <div className="absolute top-4 left-4 bg-accent text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">
-                    {event.date}
-                  </div>
                 </div>
 
-                {/* Right: Content */}
-                <div className="p-8 flex flex-col justify-between">
-                  <div>
-                    <h3 className="text-3xl font-heading font-bold text-white mb-4">
-                      {event.title}
-                    </h3>
-                    <p className="text-blue-100 text-sm md:text-base leading-relaxed mb-8">
+                {/* Bottom: Content & CTA */}
+                <div className="p-7 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                  <div className="max-w-2xl">
+                    <div className="flex flex-wrap items-center gap-3 mb-3">
+                      <h3 className="text-2xl md:text-3xl font-heading font-bold text-white">
+                        {event.title}
+                      </h3>
+                      <span className="bg-accent text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm">
+                        {event.date}
+                      </span>
+                    </div>
+                    <p className="text-blue-100 text-sm md:text-base leading-relaxed">
                       {event.description}
                     </p>
                   </div>
 
                   <Link
                     to={event.link}
-                    className="inline-flex items-center justify-between w-full p-1 pl-6 bg-white/10 border border-white/20 rounded-full hover:bg-white/20 transition-all group"
+                    className="inline-flex items-center justify-between md:w-auto min-w-[190px] p-1 pl-6 bg-white/10 border border-white/20 rounded-full hover:bg-white/20 transition-all group flex-shrink-0"
                   >
-                    <span className="text-sm font-bold text-white uppercase tracking-wider">
+                    <span className="text-sm font-bold text-white uppercase tracking-wider mr-4">
                       Know More
                     </span>
                     <div className="w-10 h-10 rounded-full bg-accent flex items-center justify-center text-white shadow-lg group-hover:scale-105 transition-transform">
@@ -99,13 +100,11 @@ const Initiatives = () => {
           ))}
         </div>
 
-        {/* EVENT VISIT REPORT PDF CARD */}
+        {/* BHAU VISIT EVENT CARD (Opens dedicated BAHU detail page) */}
         <FadeIn delay={0.1}>
-          <div className="mb-24">
-            <a
-              href={pdfUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+          <div className="max-w-5xl mx-auto mb-24">
+            <Link
+              to="/bahu-visit"
               className="group block bg-surface rounded-3xl p-8 md:p-10 border border-gray-100 shadow-lg hover:shadow-2xl hover:border-accent/30 transition-all duration-300"
             >
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
@@ -116,7 +115,7 @@ const Initiatives = () => {
 
                   <div>
                     <div className="inline-flex items-center gap-2 bg-blue-50 text-accent text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-3">
-                      <span>Official Event Report • PDF</span>
+                      <span>Incubation Visit • Event Archive</span>
                     </div>
                     <h3 className="text-xl md:text-2xl font-bold text-primary group-hover:text-accent transition-colors leading-snug mb-3">
                       1 Day Visit to Ignited Innovators of India and Incubation, BHAU’s COEP Technological University, Pune
@@ -136,12 +135,12 @@ const Initiatives = () => {
 
                 <div className="flex-shrink-0">
                   <span className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-primary text-white font-bold text-sm group-hover:bg-accent transition-colors shadow-md">
-                    <span>Open PDF</span>
-                    <ExternalLink className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                    <span>Know More</span>
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                   </span>
                 </div>
               </div>
-            </a>
+            </Link>
           </div>
         </FadeIn>
 
