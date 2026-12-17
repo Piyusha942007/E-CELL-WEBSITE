@@ -15,6 +15,7 @@ import {
   MapPin,
   ArrowRight,
   Users,
+  GraduationCap,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
@@ -29,52 +30,114 @@ const Udbhav2026Page = () => {
 
   const [lightboxImage, setLightboxImage] = useState(null);
 
-  // Confirmed top 3 winners (with rankings)
+  // Confirmed top 3 winners (with exact rankings, prizes, colleges, and short project labels)
   const topWinners = [
     {
       name: 'Goal Diggers',
+      college: 'Vishwakarma Institute of Technology, Pune, Maharashtra',
+      project: 'Privacy-first elderly monitoring',
       rank: '1st Place',
+      prize: '₹8,000',
       badgeClass: 'bg-yellow-50 text-yellow-700 border-yellow-200',
       iconClass: 'text-yellow-600',
       image: `${publicUrl}udbhav26/winners/${encodeURIComponent('Goal Diggers.jpeg')}`,
+      caption: "Goal Diggers receiving the 1st Place Winner cheque of ₹8,000 at Udbhav '26.",
     },
     {
       name: 'Chai Recyclers',
+      college: 'Symbiosis Institute of Computer Studies and Research (SICSR), Pune',
+      project: 'Tea-waste recycling system',
       rank: '2nd Place',
+      prize: '₹5,000',
       badgeClass: 'bg-slate-100 text-slate-700 border-slate-200',
       iconClass: 'text-slate-500',
       image: `${publicUrl}udbhav26/winners/${encodeURIComponent('Chai Recyclers.jpeg')}`,
+      caption: "Chai Recyclers receiving the 2nd Place First Runner-Up cheque of ₹5,000 at Udbhav '26.",
     },
     {
       name: 'Skill Swap Portal',
+      college: 'Pimpri Chinchwad College of Engineering and Research, Pune',
+      project: 'Peer-to-peer skill learning',
       rank: '3rd Place',
+      prize: '₹3,000',
       badgeClass: 'bg-orange-50 text-orange-700 border-orange-200',
       iconClass: 'text-orange-600',
       image: `${publicUrl}udbhav26/winners/${encodeURIComponent('Skill Swap Portal.jpeg')}`,
+      caption: "Skill Swap Portal receiving the 3rd Place Second Runner-Up cheque of ₹3,000 at Udbhav '26.",
     },
   ];
 
-  // Additional winning teams (no rank, position, medal, or numerical placement)
+  // Additional winning teams (strictly no rank, position, medal, or numerical placement)
   const otherWinningTeams = [
     {
-      name: 'Campus Bite',
-      image: `${publicUrl}udbhav26/winners/${encodeURIComponent('Campus Bite.jpeg')}`,
-    },
-    {
-      name: 'Team Novergis',
+      name: 'Novergis',
+      college: 'Pimpri Chinchwad College of Engineering (PCCOE), Pune',
+      project: 'Used cooking oil recovery',
+      prize: '₹1,000',
       image: `${publicUrl}udbhav26/winners/${encodeURIComponent('Team Novergis.jpeg')}`,
+      caption: "Novergis receiving their Udbhav '26 certificate on stage.",
     },
     {
-      name: 'Team Vortex',
+      name: 'Vortex',
+      college: 'Pimpri Chinchwad College of Engineering and Research, Pune',
+      project: 'Transparent career guidance',
+      prize: '₹1,000',
       image: `${publicUrl}udbhav26/winners/${encodeURIComponent('Team Vortex.jpeg')}`,
+      caption: "Vortex receiving their Udbhav '26 certificate of achievement on stage.",
+    },
+    {
+      name: 'Campus Bite',
+      college: 'Pimpri Chinchwad College of Engineering and Research, Pune',
+      project: 'An End-to-End Institutional Food Commerce and Operational Automation Platform',
+      prize: '₹1,000',
+      image: `${publicUrl}udbhav26/winners/${encodeURIComponent('Campus Bite.jpeg')}`,
+      caption: "Campus Bite receiving the Udbhav '26 certificate on stage.",
     },
   ];
 
-  // Exclusive Event Gallery photos (8 photographs from event gallery folder)
-  const galleryImages = Array.from({ length: 8 }, (_, idx) => ({
-    src: `${publicUrl}udbhav26/gallery/${idx + 1}.jpeg`,
-    alt: `UDBHAV '26 Event Moment ${idx + 1}`,
-  }));
+  // Exclusive Event Gallery photos with meaningful captions
+  const galleryImages = [
+    {
+      src: `${publicUrl}udbhav26/gallery/1.jpeg`,
+      alt: "Lamp-lighting and Saraswati Vandana ceremony at Udbhav '26",
+      caption: "Faculty and organizers during the inaugural lamp-lighting and Saraswati Vandana ceremony at Udbhav '26.",
+    },
+    {
+      src: `${publicUrl}udbhav26/gallery/2.jpeg`,
+      alt: "Student team pitching their startup idea before the judges at Udbhav '26",
+      caption: "A student team pitching their startup concept to the judging panel during the evaluation round.",
+    },
+    {
+      src: `${publicUrl}udbhav26/gallery/3.jpeg`,
+      alt: 'Guest lecture on How Startups Are Actually Built',
+      caption: 'Guest lecture session titled "How Startups Are Actually Built: From an idea to a real company".',
+    },
+    {
+      src: `${publicUrl}udbhav26/gallery/4.jpeg`,
+      alt: "Udbhav '26 winning teams and faculty on stage with cheques and certificates",
+      caption: "Udbhav '26 winning teams, faculty mentors, and organizers gathered on stage with cheques and certificates.",
+    },
+    {
+      src: `${publicUrl}udbhav26/gallery/5.jpeg`,
+      alt: "Judges and PCCOER E-Cell faculty coordinators at Udbhav '26",
+      caption: "Judges, faculty advisors, and E-Cell coordinators at PCCOER during the Udbhav '26 evaluation session.",
+    },
+    {
+      src: `${publicUrl}udbhav26/gallery/6.jpeg`,
+      alt: "Participating team demonstrating their prototype on a laptop before judges",
+      caption: 'A finalist team presenting their working prototype on a laptop before the judging panel.',
+    },
+    {
+      src: `${publicUrl}udbhav26/gallery/7.jpeg`,
+      alt: "Group photograph of Udbhav '26 organizers, faculty, and participants",
+      caption: "Group photograph of the Udbhav '26 organizing team, faculty mentors, and participants on the auditorium stage.",
+    },
+    {
+      src: `${publicUrl}udbhav26/gallery/8.jpeg`,
+      alt: 'Keynote speaker presenting the Whole Product Concept framework',
+      caption: 'Keynote speaker presenting the "Whole Product Concept" framework to participants in the auditorium.',
+    },
+  ];
 
   const openLightbox = (src, caption = '') => {
     setLightboxImage({ src, caption });
@@ -108,7 +171,7 @@ const Udbhav2026Page = () => {
             <div className="w-full bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-white/10 mb-10">
               <img
                 src={`${publicUrl}udbhav/udbhav26-banner.png`}
-                alt="UDBHAV '26 Banner"
+                alt="UDBHAV '26 Official Event Banner"
                 className="w-full h-auto object-cover max-h-[480px] mx-auto"
               />
             </div>
@@ -173,11 +236,11 @@ const Udbhav2026Page = () => {
                 About The Event
               </span>
               <h2 className="text-3xl md:text-4xl font-bold text-primary mt-2 mb-4">
-                Turn Ideas into Working Startups
+                Turned Ideas into Working Startups
               </h2>
               <p className="text-secondary text-base md:text-lg leading-relaxed max-w-3xl">
-                <strong className="text-primary">Udbhav '26</strong> is PCCOER E-Cell's flagship startup competition where student innovators identify real-world problems under{' '}
-                <span className="text-primary font-semibold">Open Innovation</span>, build working MVP solutions, and present in front of investor-style judges.
+                <strong className="text-primary">Udbhav '26</strong> was PCCOER E-Cell's flagship startup competition where student innovators identified real-world problems under{' '}
+                <span className="text-primary font-semibold">Open Innovation</span>, built working MVP solutions, and presented before investor-style judges.
               </p>
             </div>
           </FadeIn>
@@ -204,11 +267,11 @@ const Udbhav2026Page = () => {
 
                     <span className="text-accent text-xs font-bold uppercase tracking-wider">Online Round</span>
                     <h4 className="text-2xl font-bold text-primary mt-1 mb-4">
-                      Round 1 – Idea + Build: Idea Deck & MVP Demonstration
+                      Round 1 – Idea + Build: Idea Deck &amp; MVP Demonstration
                     </h4>
 
                     <p className="text-secondary text-sm leading-relaxed mb-6">
-                      Identify a <strong>real-world problem</strong> and propose an innovative startup solution under{' '}
+                      Teams identified a <strong>real-world problem</strong> and proposed an innovative startup solution under{' '}
                       <strong>Open Innovation</strong>.
                     </p>
 
@@ -216,13 +279,13 @@ const Udbhav2026Page = () => {
                       <div className="flex items-start gap-3">
                         <FileText className="w-5 h-5 text-accent mt-0.5 flex-shrink-0" />
                         <p className="text-xs text-secondary leading-normal">
-                          <strong className="text-primary">7-Slide Idea Deck:</strong> Covering problem, solution, research, technology, target customers, business model, and scalability.
+                          <strong className="text-primary">7-Slide Idea Deck:</strong> Covered problem, solution, research, technology, target customers, business model, and scalability.
                         </p>
                       </div>
                       <div className="flex items-start gap-3">
                         <Video className="w-5 h-5 text-accent mt-0.5 flex-shrink-0" />
                         <p className="text-xs text-secondary leading-normal">
-                          <strong className="text-primary">2–3 Minute MVP Video:</strong> Demonstrating working solution & key features (60–70% focus on MVP).
+                          <strong className="text-primary">2–3 Minute MVP Video:</strong> Demonstrated the working solution and key features (60–70% focus on MVP).
                         </p>
                       </div>
                     </div>
@@ -232,7 +295,7 @@ const Udbhav2026Page = () => {
                     <div className="flex items-center gap-2 text-xs font-semibold text-gray-500 mb-2">
                       <Award className="w-4 h-4 text-emerald-500" />
                       <span>
-                        <strong>Evaluation:</strong> Validation, Innovation, MVP, USP, Feasibility, UX & Business Potential.
+                        <strong>Evaluation:</strong> Validation, Innovation, MVP, USP, Feasibility, UX &amp; Business Potential.
                       </span>
                     </div>
                     <p className="text-[11px] text-accent font-bold">
@@ -262,20 +325,20 @@ const Udbhav2026Page = () => {
                     </h4>
 
                     <p className="text-secondary text-sm leading-relaxed mb-6">
-                      Shortlisted teams attended the offline Final Round at <strong>PCCOER, Pune</strong> for an MVP showcase, pitch, and Q&A.
+                      Shortlisted teams attended the offline Final Round at <strong>PCCOER, Pune</strong> for an MVP showcase, pitch, and Q&amp;A.
                     </p>
 
                     <div className="space-y-3 mb-6 bg-white p-4 rounded-2xl border border-gray-100">
                       <div className="flex items-start gap-3">
                         <Clock className="w-5 h-5 text-accent mt-0.5 flex-shrink-0" />
                         <p className="text-xs text-secondary leading-normal">
-                          <strong className="text-primary">7-Minute Time Slot:</strong> Each finalist received 7 minutes for an MVP showcase, investor-style pitch, and judge Q&A.
+                          <strong className="text-primary">7-Minute Time Slot:</strong> Each finalist received 7 minutes for an MVP showcase, investor-style pitch, and judge Q&amp;A.
                         </p>
                       </div>
                       <div className="flex items-start gap-3">
                         <CheckCircle2 className="w-5 h-5 text-accent mt-0.5 flex-shrink-0" />
                         <p className="text-xs text-secondary leading-normal">
-                          <strong className="text-primary">Pitch Focus:</strong> Demonstrate working MVP, business potential, USP, scalability, competition, revenue model & financials.
+                          <strong className="text-primary">Pitch Focus:</strong> Teams demonstrated their working MVP, business potential, USP, scalability, competition, revenue model, and financials.
                         </p>
                       </div>
                     </div>
@@ -308,7 +371,7 @@ const Udbhav2026Page = () => {
                 Event Winners
               </h2>
               <p className="text-secondary text-base md:text-lg max-w-2xl mx-auto">
-                Recognizing the standout teams from UDBHAV '26 at PCCOER.
+                Honored the standout winning teams from UDBHAV '26 hosted at PCCOER.
               </p>
             </div>
           </FadeIn>
@@ -324,28 +387,41 @@ const Udbhav2026Page = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {topWinners.map((winner, idx) => (
-                <FadeIn key={winner.name} delay={idx * 0.1}>
+                <FadeIn key={winner.name} delay={idx * 0.1} className="h-full">
                   <div className="flex flex-col h-full bg-white rounded-3xl shadow-sm hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100 group">
-                    <div className="p-6 md:p-7 flex items-center justify-between gap-4 border-b border-gray-100">
-                      <div className="flex items-center gap-4">
-                        <div className="w-12 h-12 rounded-2xl bg-surface border border-gray-100 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
-                          <Trophy className={`w-6 h-6 ${winner.iconClass}`} />
-                        </div>
-                        <div>
+                    <div className="p-6 border-b border-gray-100 flex-grow">
+                      <div className="flex items-start justify-between gap-3 mb-4">
+                        <div className="flex items-center gap-3">
+                          <div className="w-11 h-11 rounded-2xl bg-surface border border-gray-100 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                            <Trophy className={`w-5 h-5 ${winner.iconClass}`} />
+                          </div>
                           <span
-                            className={`inline-block text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider border mb-1.5 ${winner.badgeClass}`}
+                            className={`inline-block text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider border ${winner.badgeClass}`}
                           >
                             {winner.rank}
                           </span>
-                          <h4 className="text-xl font-bold text-primary">{winner.name}</h4>
                         </div>
+                        <span className="inline-block bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold px-3 py-1 rounded-full flex-shrink-0">
+                          {winner.prize}
+                        </span>
+                      </div>
+
+                      <h4 className="text-xl font-bold text-primary mb-2">{winner.name}</h4>
+
+                      <p className="inline-block bg-blue-50 text-accent text-xs font-semibold px-3 py-1 rounded-full mb-3">
+                        {winner.project}
+                      </p>
+
+                      <div className="flex items-start gap-2 text-xs text-secondary leading-relaxed">
+                        <GraduationCap className="w-4 h-4 text-accent mt-0.5 flex-shrink-0" />
+                        <span>{winner.college}</span>
                       </div>
                     </div>
 
                     <button
                       type="button"
-                      onClick={() => openLightbox(winner.image, `${winner.name} — ${winner.rank}`)}
-                      className="relative bg-slate-900 h-72 w-full overflow-hidden flex items-center justify-center cursor-zoom-in focus:outline-none mt-auto"
+                      onClick={() => openLightbox(winner.image, winner.caption)}
+                      className="relative bg-slate-900 h-64 w-full overflow-hidden flex items-center justify-center cursor-zoom-in focus:outline-none"
                       aria-label={`View ${winner.name} photo`}
                     >
                       <img
@@ -356,10 +432,14 @@ const Udbhav2026Page = () => {
                       />
                       <img
                         src={winner.image}
-                        alt={`${winner.name} - ${winner.rank}`}
+                        alt={winner.caption}
                         className="relative z-10 w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500"
                       />
                     </button>
+
+                    <p className="px-5 py-3.5 text-xs text-secondary bg-surface/60 border-t border-gray-100 leading-relaxed">
+                      {winner.caption}
+                    </p>
                   </div>
                 </FadeIn>
               ))}
@@ -377,19 +457,36 @@ const Udbhav2026Page = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {otherWinningTeams.map((team, idx) => (
-                <FadeIn key={team.name} delay={idx * 0.1}>
+                <FadeIn key={team.name} delay={idx * 0.1} className="h-full">
                   <div className="flex flex-col h-full bg-white rounded-3xl shadow-sm hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100 group">
-                    <div className="p-6 md:p-7 border-b border-gray-100">
-                      <span className="inline-block bg-blue-50 text-accent text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
-                        UDBHAV '26 Winner
-                      </span>
-                      <h4 className="text-xl font-bold text-primary">{team.name}</h4>
+                    <div className="p-6 border-b border-gray-100 flex-grow">
+                      <div className="flex items-center justify-between gap-3 mb-4">
+                        <span className="inline-block bg-blue-50 text-accent text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                          UDBHAV '26 Winner
+                        </span>
+                        <span className="inline-block bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold px-3 py-1 rounded-full flex-shrink-0">
+                          {team.prize}
+                        </span>
+                      </div>
+
+                      <h4 className="text-xl font-bold text-primary mb-2">{team.name}</h4>
+
+                      {team.project && (
+                        <p className="inline-block bg-blue-50 text-accent text-xs font-semibold px-3 py-1.5 rounded-xl mb-3 leading-snug">
+                          {team.project}
+                        </p>
+                      )}
+
+                      <div className="flex items-start gap-2 text-xs text-secondary leading-relaxed">
+                        <GraduationCap className="w-4 h-4 text-accent mt-0.5 flex-shrink-0" />
+                        <span>{team.college}</span>
+                      </div>
                     </div>
 
                     <button
                       type="button"
-                      onClick={() => openLightbox(team.image, team.name)}
-                      className="relative bg-slate-900 h-80 w-full overflow-hidden flex items-center justify-center cursor-zoom-in focus:outline-none mt-auto"
+                      onClick={() => openLightbox(team.image, team.caption)}
+                      className="relative bg-slate-900 h-72 w-full overflow-hidden flex items-center justify-center cursor-zoom-in focus:outline-none"
                       aria-label={`View ${team.name} photo`}
                     >
                       <img
@@ -400,10 +497,14 @@ const Udbhav2026Page = () => {
                       />
                       <img
                         src={team.image}
-                        alt={team.name}
+                        alt={team.caption}
                         className="relative z-10 w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500"
                       />
                     </button>
+
+                    <p className="px-5 py-3.5 text-xs text-secondary bg-surface/60 border-t border-gray-100 leading-relaxed">
+                      {team.caption}
+                    </p>
                   </div>
                 </FadeIn>
               ))}
@@ -426,14 +527,15 @@ const Udbhav2026Page = () => {
               </span>
             </div>
 
-            {/* Responsive masonry preserves original aspect ratios without cropping */}
+            {/* Responsive masonry preserves original image aspect ratios without cropping */}
             <div className="columns-1 sm:columns-2 lg:columns-3 gap-6">
-              {galleryImages.map((img, idx) => (
+              {galleryImages.map((img) => (
                 <button
                   type="button"
                   key={img.src}
-                  onClick={() => openLightbox(img.src, `UDBHAV '26 — Event Photo ${idx + 1}`)}
+                  onClick={() => openLightbox(img.src)}
                   className="break-inside-avoid mb-6 w-full block rounded-2xl overflow-hidden shadow-sm hover:shadow-xl group relative cursor-zoom-in border border-gray-100 bg-gray-100 text-left focus:outline-none"
+                  aria-label={`View photo: ${img.alt}`}
                 >
                   <img
                     src={img.src}
