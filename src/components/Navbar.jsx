@@ -51,7 +51,7 @@ const Navbar = () => {
     { name: 'Home', path: '/', type: 'route' },
     { name: 'About', path: '#about', type: 'scroll' }, // Points to id="about" in Inauguration.jsx
     { name: 'Initiatives', path: '#initiatives', type: 'scroll' }, // Points to id="initiatives"
-    { name: 'Udbhav', path: '/udbhav', type: 'route' }, // New Page
+    { name: 'Udbhav', path: '/udbhav-2026', type: 'route' }, // New Page
     { name: 'Team', path: '#team', type: 'scroll' }, // Points to id="team"
     { name: 'Contact', path: '#contact', type: 'scroll' }, // Points to id="contact"
   ];
