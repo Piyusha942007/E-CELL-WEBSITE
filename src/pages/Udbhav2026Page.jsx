@@ -414,7 +414,7 @@ const Udbhav2026Page = () => {
 
                       <div className="flex items-start gap-2 text-xs text-secondary leading-relaxed">
                         <GraduationCap className="w-4 h-4 text-accent mt-0.5 flex-shrink-0" />
-                        <span>{winner.college}</span>
+                        <span className="font-bold text-primary">{winner.college}</span>
                       </div>
                     </div>
 
@@ -479,7 +479,7 @@ const Udbhav2026Page = () => {
 
                       <div className="flex items-start gap-2 text-xs text-secondary leading-relaxed">
                         <GraduationCap className="w-4 h-4 text-accent mt-0.5 flex-shrink-0" />
-                        <span>{team.college}</span>
+                        <span className="font-bold text-primary">{team.college}</span>
                       </div>
                     </div>
 
