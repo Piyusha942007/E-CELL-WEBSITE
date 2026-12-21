@@ -75,28 +75,31 @@
 .team-grid-advisors .team-card {
   width: 220px;
   flex-shrink: 0;
-  height: auto;
-  /* Let card grow */
 }
 
-/* CRITICAL FIX: 
-   Force HOD and Advisors to use AUTO height/aspect-ratio.
-   This ensures their photos are NOT cropped and show fully.
-*/
-.team-grid-hod .team-card-image,
-.team-grid-advisors .team-card-image {
+/* Keep HOD photo uncropped (square portrait) */
+.team-grid-hod .team-card-image {
   aspect-ratio: auto !important;
-  /* Override the default 3:4 */
   height: auto !important;
   min-height: 0;
 }
 
-.team-grid-hod .team-card-image img,
-.team-grid-advisors .team-card-image img {
+.team-grid-hod .team-card-image img {
   height: auto !important;
   object-fit: contain !important;
-  /* Shows full image */
   object-position: center !important;
+}
+
+/* Keep Advisor & Faculty Coordinator cards uniform 3:4 height */
+.team-grid-advisors .team-card-image {
+  aspect-ratio: 3/4;
+}
+
+.team-grid-advisors .team-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
 }
 
 
@@ -320,16 +323,16 @@
     height: auto !important;
   }
 
-  /* Override any previous fixed heights for advisors on mobile */
+  /* Keep consistent 3:4 aspect ratio for advisors & faculty coordinators on mobile */
   .team-grid-advisors .team-card-image {
-    min-height: 0 !important;
-    max-height: none !important;
-    aspect-ratio: auto !important;
+    aspect-ratio: 3/4;
   }
 
   .team-grid-advisors .team-card-image img {
-    height: auto !important;
+    height: 100%;
     width: 100%;
+    object-fit: cover;
+    object-position: center top;
   }
 
   .team-grid-advisors .team-card-content {

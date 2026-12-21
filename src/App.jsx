@@ -2,6 +2,7 @@
 import { Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import FeaturedAchievements from './components/FeaturedAchievements';
 import Inauguration from './components/Inauguration';
 import Initiatives from './components/Initiatives';
 import Team from './components/Team/team.jsx';
@@ -15,6 +16,7 @@ import UdbhavPage from './pages/UdbhavPage';
 import Udbhav2026Page from './pages/Udbhav2026Page';
 import BahuVisitPage from './pages/BahuVisitPage';
 import ComingSoonPage from './pages/ComingSoonPage';
+import AchievementDetailPage from './pages/AchievementDetailPage';
 import SocialSidebar from './components/SocialSidebar';
 import Contact from './components/Contact';
 
@@ -25,6 +27,7 @@ const Home = () => {
     <>
       <Navbar />
       <Hero />
+      <FeaturedAchievements />
       <Inauguration />
       <Initiatives />
       <Team />
@@ -59,6 +62,7 @@ function App() {
         <Route path="/bahu-visit" element={<BahuVisitPage />} />
         <Route path="/bahu" element={<BahuVisitPage />} />
         <Route path="/coming-soon" element={<ComingSoonPage />} />
+        <Route path="/achievements/:slug" element={<AchievementDetailPage />} />
         <Route path="/team" element={<Team />} />
         <Route path="/allteam" element={<AllTeam />} />
         <Route path="/all-team" element={<AllTeam />} /> 
