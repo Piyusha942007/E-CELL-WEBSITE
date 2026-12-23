@@ -1,7 +1,7 @@
 import React from 'react';
 import { Linkedin, Instagram, Mail } from 'lucide-react';
 import { motion } from 'framer-motion';
-
+         
 const SocialSidebar = () => {
   const socialLinks = [
     {
