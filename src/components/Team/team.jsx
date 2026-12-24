@@ -59,13 +59,13 @@ const Team = () => {
       linkedin: "https://www.linkedin.com/in/dr-vaishali-kulloli-3b4685326/",
     },
     {
-      name: "Dr. Dipali Kirange",
+      name: "Mrs. Dipali Kirange",
       position: "Faculty Coordinator",
       image: "/images/team/dipali-kirange.jpeg",
       linkedin: "",
     },
     {
-      name: "Dr. Priyanka Chetwani",
+      name: "Mrs. Priyanka Chetwani",
       position: "Faculty Coordinator",
       image: "/images/team/priyanka-chetwani.jpeg",
       linkedin: "",

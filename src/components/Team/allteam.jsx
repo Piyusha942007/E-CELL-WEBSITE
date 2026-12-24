@@ -255,7 +255,7 @@ const AllTeam = () => {
       linkedin: "https://www.linkedin.com/in/manthan-patil-738812377?utm_source=share_via&utm_content=profile&utm_medium=member_android",
     },
     {
-      name: "Tanya Israni",
+      name: "Taniya Israni",
       position: "Design Co-Head",
       image: "/images/team/Taniya.jpg",
       linkedin: "https://www.linkedin.com/in/taniya-israni-a56352325",
