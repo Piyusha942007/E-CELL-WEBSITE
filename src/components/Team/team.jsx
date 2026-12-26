@@ -55,19 +55,19 @@ const Team = () => {
     {
       name: "Dr. Vaishali Kulloli",
       position: "Faculty Advisor",
-      image: "/images/team/vaishali.png",
+      image: "/images/team/vaishali.jpg",
       linkedin: "https://www.linkedin.com/in/dr-vaishali-kulloli-3b4685326/",
     },
     {
       name: "Mrs. Dipali Kirange",
       position: "Faculty Coordinator",
-      image: "/images/team/dipali-kirange.jpeg",
+      image: "/images/team/dipali-kirange.jpg",
       linkedin: "",
     },
     {
       name: "Mrs. Priyanka Chetwani",
       position: "Faculty Coordinator",
-      image: "/images/team/priyanka-chetwani.jpeg",
+      image: "/images/team/priyanka-chetwani.jpg",
       linkedin: "",
     },
   ]

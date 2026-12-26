@@ -90,9 +90,9 @@
   object-position: center !important;
 }
 
-/* Keep Advisor & Faculty Coordinator cards uniform 3:4 height */
+/* Keep Advisor & Faculty Coordinator cards uniform 4:5 height (matches 800x1000 crops) */
 .team-grid-advisors .team-card-image {
-  aspect-ratio: 3/4;
+  aspect-ratio: 4/5;
 }
 
 .team-grid-advisors .team-card-image img {
@@ -323,9 +323,9 @@
     height: auto !important;
   }
 
-  /* Keep consistent 3:4 aspect ratio for advisors & faculty coordinators on mobile */
+  /* Keep consistent 4:5 aspect ratio for advisors & faculty coordinators on mobile */
   .team-grid-advisors .team-card-image {
-    aspect-ratio: 3/4;
+    aspect-ratio: 4/5;
   }
 
   .team-grid-advisors .team-card-image img {
